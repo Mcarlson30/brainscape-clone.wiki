@@ -37,6 +37,7 @@ Still do not particularly understand I guess what I am wondering is if I am supp
 | `userId`          | integer   | not null, foreign key          |
 | `DeckName`        | string(50)| not null, unique               |
 | `subject `        | string(50)| not null                       |
+| `cards`.          | [].       | not null                       |
 | `deckId`          | integer.  | not null                       |
 | `createdAt`       | timestamp | not null                       |
 | `updatedAt`       | timestamp | not null                       |
