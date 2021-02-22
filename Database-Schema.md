@@ -1,7 +1,6 @@
 [Database Schema](https://dbdiagram.io/d/6033c4e2fcdcb6230b20f28e)
 
-Still do not particularly understand I guess what I am wondering is if I am suppose to have
-'Deck' table that I pull my cards into as well as tag id and then add that single deck to the 'Decks' table?
+Still not particularly sure if this is correct or getting closer.
 
 ## `Users`
 
@@ -22,10 +21,12 @@ Still do not particularly understand I guess what I am wondering is if I am supp
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
+| `deckId`.         | integer.  | not null                       |
 | `question`        | string(255| not null, unique               |
 | `answer`          | string255)| not null                       |
 | `rating`          | integer   | not null                       |
-| `category`        | string(50)| not null                       |
+| `categoryId`      | integer.  | not null, foreign key          |
+| `tagId`.          | integer.  | not null, foreign key          |
 | `createdAt`       | timestamp | not null                       |
 | `updatedAt`       | timestamp | not null                       |
 
@@ -36,31 +37,25 @@ Still do not particularly understand I guess what I am wondering is if I am supp
 | `id`              | integer   | not null, primary key          |
 | `userId`          | integer   | not null, foreign key          |
 | `DeckName`        | string(50)| not null, unique               |
-| `subject `        | string(50)| not null                       |
-| `cards`.          | [].       | not null                       |
-| `deckId`          | integer.  | not null                       |
 | `createdAt`       | timestamp | not null                       |
 | `updatedAt`       | timestamp | not null                       |
 
 - Sequelize `belongsTo` `Users`
-
-##Deck
-
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `deckName`        | string(50)| not null, unique
-| `subject`         | string(50)| not null                       |
-| `cardId`          | integer[] | not null, foreign key          |
-| `tagId`           | integer   | not null, foreign key          |
-| `createdAt`       | timestamp | not null                       |
-| `updatedAt`       | timestamp | not null                       |
 
 ##tags
 
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `tag`             | string(20)| not null                       |
+| `name`            | string(20)| not null                       |
+| `createdAt`       | timestamp | not null                       |
+| `updatedAt`       | timestamp | not null                       |
+
+##categories
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `name`            | string(20)| not null                       |
 | `createdAt`       | timestamp | not null                       |
 | `updatedAt`       | timestamp | not null                       |
