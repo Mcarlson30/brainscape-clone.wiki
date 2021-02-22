@@ -16,6 +16,18 @@ Still not particularly sure if this is correct or getting closer.
 
 - `User` has many decks
 
+## `Decks`
+
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `userId`          | integer   | not null, foreign key          |
+| `DeckName`        | string(50)| not null, unique               |
+| `createdAt`       | timestamp | not null                       |
+| `updatedAt`       | timestamp | not null                       |
+
+- Sequelize `belongsTo` `Users`
+
 ## `Cards`
 
 | column name       | data type | details                        |
@@ -29,18 +41,6 @@ Still not particularly sure if this is correct or getting closer.
 | `tagId`.          | integer.  | not null, foreign key          |
 | `createdAt`       | timestamp | not null                       |
 | `updatedAt`       | timestamp | not null                       |
-
-## `Decks`
-
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `userId`          | integer   | not null, foreign key          |
-| `DeckName`        | string(50)| not null, unique               |
-| `createdAt`       | timestamp | not null                       |
-| `updatedAt`       | timestamp | not null                       |
-
-- Sequelize `belongsTo` `Users`
 
 ##tags
 
